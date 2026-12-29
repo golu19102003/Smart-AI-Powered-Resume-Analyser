@@ -16,20 +16,7 @@ const Dashboard = () => {
   const [analyses, setAnalyses] = useState<any[]>([]);
 
   const handleAnalysisComplete = (analysisResult: any) => {
-    console.log('=== DASHBOARD RECEIVED ANALYSIS ===');
-    console.log('Analysis ID:', analysisResult.id);
-    console.log('File name:', analysisResult.resumes.file_name);
-    console.log('Skills:', analysisResult.skills);
-    console.log('Education:', analysisResult.education);
-    console.log('Current analyses count:', analyses.length);
-    
-    // Add the new analysis to the beginning of the list
-    setAnalyses(prev => {
-      const newAnalyses = [analysisResult, ...prev];
-      console.log('New analyses count:', newAnalyses.length);
-      console.log('First analysis ID:', newAnalyses[0]?.id);
-      return newAnalyses;
-    });
+    setAnalyses(prev => [analysisResult, ...prev]);
   };
 
   const handleSignOut = () => {
