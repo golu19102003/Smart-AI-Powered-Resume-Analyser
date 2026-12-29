@@ -12,6 +12,8 @@ import {
   AlertCircle
 } from "lucide-react";
 import JobRecommendations from "./JobRecommendations";
+import ResumeScore from "./ResumeScore";
+import type { ScoreMap } from "@/lib/resume-analysis";
 
 interface AnalysisHistoryProps {
   userId?: string;
@@ -21,6 +23,7 @@ interface AnalysisHistoryProps {
 interface Analysis {
   id: string;
   resume_id: string;
+  scores?: ScoreMap;
   skills: string[];
   experience_years: number;
   education: Array<{ degree: string; institution: string; year: string }>;
@@ -45,14 +48,9 @@ const AnalysisHistory = ({ userId, analyses: propAnalyses }: AnalysisHistoryProp
 
   // Update internal state when propAnalyses changes
   useEffect(() => {
-    console.log('=== ANALYSIS HISTORY PROP UPDATE ===');
-    console.log('propAnalyses:', propAnalyses);
-    console.log('propAnalyses length:', propAnalyses?.length);
-    
     if (propAnalyses) {
       setAnalyses(propAnalyses);
       setLoading(false);
-      console.log('Updated internal analyses state with prop data');
     }
   }, [propAnalyses]);
 
@@ -84,11 +82,6 @@ const AnalysisHistory = ({ userId, analyses: propAnalyses }: AnalysisHistoryProp
       setLoading(false);
     }
   };
-
-  console.log('=== ANALYSIS HISTORY RENDER ===');
-  console.log('Current analyses state:', analyses);
-  console.log('Loading state:', loading);
-  console.log('Analyses length:', analyses.length);
 
   if (loading) {
     return (
@@ -147,6 +140,13 @@ const AnalysisHistory = ({ userId, analyses: propAnalyses }: AnalysisHistoryProp
             </div>
           </CardHeader>
           <CardContent className="space-y-6 pt-6">
+            {analysis.scores && (
+              <div>
+                <ResumeScore scores={analysis.scores} />
+                <Separator className="my-6" />
+              </div>
+            )}
+
             {/* Job Recommendations - Featured Section */}
             {analysis.job_recommendations && Array.isArray(analysis.job_recommendations) && analysis.job_recommendations.length > 0 && (
               <div>

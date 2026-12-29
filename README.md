@@ -65,10 +65,8 @@ npm install
 ```
 
 ### 3. Configure Environment Variables**
-Create a .env file:
-```
-OPENAI_API_KEY=your_openai_api_key_here
-```
+On Netlify no OpenAI key is needed: `netlify/functions/analyze-resume.mts` uses Netlify AI Gateway.
+To use your own OpenAI account instead, set `OPENAI_API_KEY` in the Netlify project's environment variables. Never commit it.
 
 ### 4. Start the Server**
 ```bash

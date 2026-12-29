@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Client-side routes such as /dashboard are served by the single-page app.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
