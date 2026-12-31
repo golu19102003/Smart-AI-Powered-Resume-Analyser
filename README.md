@@ -1,6 +1,7 @@
 # Smart Resume Analyser
 
 Smart Resume Analyser is a web platform designed to help students, freshers, and professionals improve their resumes using AI-driven insights. The platform focuses on ATS optimization, formatting accuracy, grammar correction, keyword relevance, and industry-specific enhancement. It enables users to build strong, job-ready resumes using intelligent guidance, analytics, and interactive tools.
+
 **Live demo:** https://smartresumeanalyse.netlify.app/
 
 <img width="1918" height="1016" alt="Screenshot 2026-01-06 130136" src="https://github.com/user-attachments/assets/eb6dd484-225f-4ca2-8d4c-8eac301b34ab" />
